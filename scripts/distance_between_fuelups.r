@@ -83,6 +83,7 @@ subtitle <- paste0(
 
 dist_g <-
     fuel_alt %>%
+    mutate(hyear = semester(date), year = year(date) + hyear/2) %>%
     summarize(
         av_dist_0 = quantile(miles, pnorm(quantiles[1])),
         av_dist_1 = quantile(miles, pnorm(quantiles[2])),
